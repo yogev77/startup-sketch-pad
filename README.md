@@ -4,6 +4,20 @@ Add PS5 DualSense and Xbox controls to a browser game with one JavaScript module
 
 **Building a game?** Copy [pad.mjs](pad.mjs) and [LICENSE](LICENSE) into your project. **Playing a keyboard game?** Try the optional [Chrome mapper](#keyboard-mapper).
 
+## Add a script to an existing keyboard game
+
+If you control the game HTML, copy [keyboard.js](keyboard.js) and the MIT license into your game. Add this line **inside the game document**. Players need no extension.
+
+```html
+<script defer src="./keyboard.js" data-layout="wasd"></script>
+```
+
+Use `wasd`, `arrows` or `bike`. Try [the keyboard demo](examples/keyboard.html) on localhost. For embedded play, allow gamepad access on the iframe, focus the game and release all buttons before playing. The script reads a standard controller locally. It does not accept key commands from the host. It releases held keys on blur or disconnect and skips editable fields.
+
+The left stick and D-pad move. Triggers send forward and back. The four face buttons send Space, Escape, C and Enter in south, east, west, north order. Bumpers send Q and E. Bike mode uses the cycling controls listed below. Options and Menu are reserved. Call `window.stopSketchKeyboard()` to stop. Use either this script or your own native input implementation to avoid duplicate actions.
+
+This sends synthetic keyboard events, which some games ignore. The script reports `mapped: true` with public key labels to its parent, never a successful native input claim. Set `data-announce="false"` to disable this. For a third-party game you cannot edit, the optional extension remains available.
+
 ## Try the input monitor
 
 From the repository root run `python3 -m http.server 8080 --bind 127.0.0.1`. Open [the local demo](http://127.0.0.1:8080/examples/), focus the page and press a button. The monitor shows both sticks, trigger pressure and button states. It uses local files only.

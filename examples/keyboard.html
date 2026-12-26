@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keyboard mapping test</title>
+<style>
+body{margin:10vh auto;width:min(90%,580px);background:#120e1a;color:#faf8ff;font:18px/1.5 system-ui}
+output{display:block;color:#c5fa51;font:bold 28px monospace;margin:24px 0}
+</style>
+<h1>Gamepad to keyboard</h1>
+<p>Focus this page, release the buttons, then move the left stick or press × / A. Try the keyboard too.</p>
+<output>Waiting for input</output>
+<script>
+const keys = new Set()
+const render = () => document.querySelector('output').textContent = [...keys].join(' + ') || 'Released'
+addEventListener('keydown', e => { keys.add(e.code); render() })
+addEventListener('keyup', e => { keys.delete(e.code); render() })
+addEventListener('blur', () => { keys.clear(); render() })
+</script>
+<script defer src="../keyboard.js" data-layout="wasd"></script>
+</html>
