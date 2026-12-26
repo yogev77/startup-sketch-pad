@@ -1,7 +1,7 @@
 {
  "manifest_version":3,
  "name":"Startup Sketch Pad",
- "version":"1.0",
+ "version":"1.0.1",
  "description":"Map PS5 and Xbox controllers to keyboard input in browser games and the Startup Sketch player.",
  "action":{"default_popup":"popup.html","default_title":"Startup Sketch Pad"},
  "permissions":["activeTab","scripting","storage"],

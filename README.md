@@ -51,7 +51,9 @@ In desktop Chrome, open chrome://extensions, enable Developer mode, choose Load 
 
 Left stick and D-pad move. Right stick sends arrows. South, east, west and north send Space, Escape, C and Enter. Triggers send forward and back. Bumpers send Q and E. Stick clicks send Shift and R. View sends Tab. Menu sends P only in standalone mode.
 
-The extension uses the active tab, local layout preferences by origin and optional access to a game host for the embedded player. Review or revoke grants in Chrome. It sends synthetic keyboard events. Games requiring trusted events, nested or redirected frames, mouse controls and nonstandard pads may not work. Leave it off for native games.
+**Jetpack City** has a cycling preset. For the redirected game, allow access to the displayed GitHub Pages host. Click inside the game after applying. R2 / RT pedals, L2 / LT brakes, left stick steers, R1 / RB sprints, × / A hops, ○ / B toggles the jetpack, △ / Y changes view and □ / X toggles labels. Drag to look around with the mouse.
+
+The extension uses the active tab, local layout preferences by game path and optional access to a game host for the embedded player. Review or revoke grants in Chrome. It sends synthetic keyboard events. Games requiring trusted events, nested or redirected frames, mouse controls and nonstandard pads may not work. Leave it off for native games.
 
 ## Community
 
