@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Startup Sketch Pad · Input test</title>
+<style>
+body{background:#100e19;color:white;font:17px/1.5 system-ui;margin:8vh auto;padding:0 5%;max-width:720px}
+h1{font-size:clamp(32px,7vw,64px);line-height:1;margin:12px 0}
+strong,output{color:#c8ff53}
+section{display:flex;gap:24px;flex-wrap:wrap;margin:2rem 0}
+figure{margin:0;text-align:center}
+div{width:130px;height:130px;border-radius:50%;background:linear-gradient(#ffffff21,#ffffff21) center/1px 100% no-repeat,linear-gradient(#ffffff21,#ffffff21) center/100% 1px no-repeat,#262234;display:grid;place-items:center;margin:10px 0}
+i{background:#bd96ff;border-radius:50%;width:28px;height:28px}
+span{display:inline-block;background:#322943;border-radius:8px;margin:3px;padding:6px 12px}
+.active{background:#c8ff53;color:#121014}
+</style>
+<strong>Startup Sketch Pad</strong><h1>Test your controller</h1>
+<p>Connect a controller and press a button with this tab focused. Move both sticks and squeeze the triggers.</p>
+<output>Waiting for a standard controller</output>
+<section><figure><div><i></i></div>Left stick</figure><figure><div><i></i></div>Right stick</figure></section>
+<main></main>
+<script type="module">
+import {connectPad,buttons} from '../pad.mjs'
+const labels = buttons.map(name => {
+  const label = document.createElement('span')
+  label.textContent = name
+  document.querySelector('main').append(label)
+  return label
+})
+const sticks = document.querySelectorAll('i')
+connectPad(state => {
+  document.querySelector('output').textContent = state ?
+    'Connected · LT '+state.values.lt.toFixed(2)+' · RT '+state.values.rt.toFixed(2) : 'Waiting for a standard controller'
+  for (const [i,name] of ['left','right'].entries()) {
+    const [x,y] = state?.[name] ?? [0,0]
+    sticks[i].style.transform = 'translate('+x*51+'px,'+y*51+'px)'
+  }
+  labels.forEach((label,i)=>label.classList.toggle('active',!!state?.pressed[buttons[i]]))
+})
+</script>
+</html>
